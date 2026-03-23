@@ -38,10 +38,10 @@ jobs:
     
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@v6
     
     - name: Setup Visual Studio Build Tools
-      uses: microsoft/setup-msbuild@v2
+      uses: microsoft/setup-msbuild@v3
     
     - name: Build ${{ matrix.example }} (${{ matrix.type }})
       shell: cmd
@@ -66,7 +66,7 @@ jobs:
         }
     
     - name: Upload artifact
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: example-${{ matrix.example }}
         path: examples/${{ matrix.example }}/bin/*
@@ -81,10 +81,10 @@ jobs:
     
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@v6
     
     - name: Setup Visual Studio Build Tools
-      uses: microsoft/setup-msbuild@v2
+      uses: microsoft/setup-msbuild@v3
     
     - name: Install Windows Driver Kit
       shell: pwsh
@@ -153,7 +153,7 @@ jobs:
         }
     
     - name: Upload driver artifact
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: example-rawmouse-driver
         path: examples/rawmouse/bin/rawmouse.sys
@@ -173,10 +173,10 @@ jobs:
     
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@v6
     
     - name: Setup Visual Studio Build Tools
-      uses: microsoft/setup-msbuild@v2
+      uses: microsoft/setup-msbuild@v3
     
     - name: Build ${{ matrix.template }} template
       shell: cmd
@@ -207,10 +207,10 @@ jobs:
     
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@v6
     
     - name: Setup Visual Studio Build Tools
-      uses: microsoft/setup-msbuild@v2
+      uses: microsoft/setup-msbuild@v3
     
     - name: Build and run tests
       shell: cmd
