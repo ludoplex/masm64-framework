@@ -1,7 +1,5 @@
 # MASM64 Framework Suite
 
-[![Build and Test](https://github.com/ludoplex/masm64-framework/actions/workflows/build.yml/badge.svg)](https://github.com/ludoplex/masm64-framework/actions/workflows/build.yml)
-
 A comprehensive, production-ready MASM64 development framework that eliminates the steep learning curve and common pitfalls of x64 Windows assembly development.
 
 ## Features
@@ -127,13 +125,20 @@ The framework enforces Microsoft x64 ABI compliance:
 - 32-byte shadow space (home space) for register parameters
 - RSP must be 16-byte aligned in function body (after prologue)
 
-## CI/CD
+## Testing
 
-This repository includes GitHub Actions workflows that:
-- Build all usermode examples (hashcheck, colorpick, shellex, edrtest)
-- Build driver example with WDK (rawmouse)
-- Test all templates
-- Create releases on version tags
+No hosted CI runs for this repository. On Windows, in an x64 Native Tools prompt, build each item and run the tests
+before you push:
+
+```batch
+for %e in (hashcheck colorpick shellex edrtest) do (pushd examples\%e && call build.bat & popd)
+for %t in (console gui dll shellcode) do (pushd templates\%t && call build.bat & popd)
+pushd tests\hello && call build.bat & popd
+pushd tests\framework && call build.bat && bin\run-tests.exe & popd
+```
+
+The `rawmouse` driver needs the WDK (10.0.22621.0). The removed release steps stay in git history:
+`git log -p -- .github/workflows`.
 
 ## Use as Template
 
